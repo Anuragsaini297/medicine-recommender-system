@@ -77,7 +77,8 @@ def home():
         else:
 
             # Split the user's input into a list of symptoms (assuming they are comma-separated)
-            user_symptoms = [s.strip() for s in symptoms.split(',')]
+            user_symptoms = [s.strip().lower() for s in symptoms.split(',')]
+
             # Remove any extra characters, if any
             user_symptoms = [symptom.strip("[]' ") for symptom in user_symptoms]
             predicted_disease = get_predicted_value(user_symptoms)
